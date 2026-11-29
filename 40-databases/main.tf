@@ -29,7 +29,7 @@ resource "terraform_data" "mongodb" {
 
    # terraform copies this file to mongodb
 
-    prvisioner "file" {
+    provisioner "file" {
         source = "bootstrap.sh"
         destination = "/tmp/bootstrap.sh"
     }
