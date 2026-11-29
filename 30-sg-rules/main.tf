@@ -36,3 +36,21 @@ resource "aws_security_group_rule" "redis-bastion" {
     protocol = "tcp" 
     to_port = 22
 }
+
+resource "aws_security_group_rule" "rabbitmq-bastion" {
+    type = "ingress"
+    security_group_id = local.rabbitmq_sg_id
+    source_security_group_id = local.bastion_sg_id
+    from_port = 22
+    protocol = "tcp" 
+    to_port = 22
+}
+
+resource "aws_security_group_rule" "mysql-bastion" {
+    type = "ingress"
+    security_group_id = local.mysql_sg_id
+    source_security_group_id = local.bastion_sg_id
+    from_port = 22
+    protocol = "tcp" 
+    to_port = 22
+}
