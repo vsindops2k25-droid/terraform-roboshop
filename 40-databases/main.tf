@@ -27,10 +27,16 @@ resource "terraform_data" "mongodb" {
 
     }
 
+   # terraform copies this file to mongodb
 
+    prvisioner "file" {
+        source = "bootstrap.sh"
+        destination = "/tmp/bootstrap.sh"
+    }
     provisioner "remote-exec" {
         inline = [
-            "echo Hello World" 
+            "chmod +x /tmp/bootstrap.sh",
+            "sudo sh /tmp/bootstrap.sh"
         ]
     }
 }
