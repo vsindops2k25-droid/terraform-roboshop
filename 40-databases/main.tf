@@ -86,6 +86,20 @@ resource "terraform_data" "mongodb" {
     }
 }
 
+resource "aws_instance" "rabbitmq" {
+    ami = data.aws_ami.devops-practice.id
+    instance_type = "t3.micro"
+    vpc_security_group_ids = [local.rabbitmq_sg_id]
+    subnet_id = local.database_subnet_ids
+    tags = merge (
+        local.common_tags,
+        {
+            Name = "${local.common_name_suffix}-rabbitmq"
+
+        }
+    )
+}
+
 resource "terraform_data" "rabbitmq" {
     triggers_replace = [
         aws_instance.rabbitmq.id
