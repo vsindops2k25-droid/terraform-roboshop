@@ -26,3 +26,13 @@ resource "aws_security_group_rule" "mogodb-bastion" {
     protocol = "tcp" 
     to_port = 22
 }
+
+
+resource "aws_security_group_rule" "redis-bastion" {
+    type = "ingress"
+    security_group_id = local.redis_sg_id
+    source_security_group_id = local.bastion_sg_id
+    from_port = 22
+    protocol = "tcp" 
+    to_port = 22
+}
