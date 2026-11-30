@@ -1,5 +1,29 @@
 #!/bin/bash
 
 component=$1
-dnf install -y ansible 
-ansible-pull -U https://github.com/daws-86s/ansible-roboshop-roles-tf.git -e component=$component main.yaml
+env=${2:-dev}
+
+REPO_URL="https://github.com/daws-86s/ansible-roboshop-roles-tf.git"
+REPO_DIR="/opt/roboshop/ansible"
+ANSIBLE_DIR="ansible-roboshop-roles-tf"
+LOG_DIR="/var/log/roboshop"
+
+dnf install -y ansible git python3-pip
+pip3 install boto3 botocore
+ansible-galaxy collection install amazon.aws
+
+mkdir -p $REPO_DIR
+mkdir -p $LOG_DIR
+touch $LOG_DIR/ansible.log
+
+cd $REPO_DIR
+
+if [ -d $ANSIBLE_DIR ]; then
+    cd $ANSIBLE_DIR
+    git pull
+else
+    git clone $REPO_URL
+    cd $ANSIBLE_DIR 
+fi
+
+ansible-playbook -i localhost, -c local -e component=$component -e env=$env main.yaml
