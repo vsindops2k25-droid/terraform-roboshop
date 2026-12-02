@@ -12,6 +12,20 @@ resource "aws_instance" "catalogue" {
     )
 } 
 
+resource "aws_ec2_instance_state" "catalogue" {
+    instance_id = aws.instance.catalogue.id
+    state = "stopped"
+    depends_on = [terraform.data.catalogue]
+
+
+}
+
+
+resource "aws_ami_from_instance" "catalogue" {
+    name = "${local.common_name_suffix}-catalogue.ami"  
+    source_instance_id = aws_instance.catalogue_id
+    depends_on = [aws_c2_instance.state.catalogue]
+}
 # connect the above instance using remote-exec provisioner.
 # it will trigger when the catalogue id changed
 
