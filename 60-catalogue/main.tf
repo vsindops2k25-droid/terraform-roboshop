@@ -17,7 +17,7 @@ resource "aws_instance" "catalogue" {
 
 resource "terraform_data" "catalogue" {
     triggers_replace = [
-        aws_instance.redis.id
+        aws_instance.catalogue.id
     ]
 
 
@@ -25,12 +25,11 @@ resource "terraform_data" "catalogue" {
        type = "ssh"
        user = "ec2-user"
        password = "DevOps321"
-       host = aws_instance.redis.private_ip
+       host = aws_instance.catalogue.private_ip
 
     }
-}
 
-# terraform copies this file to catalogue server
+    # terraform copies this file to catalogue server
 
 provisioner "file" {
         source = "bootstrap.sh"
@@ -43,4 +42,7 @@ provisioner "remote-exec" {
             "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
         ]
     }
+}
+
+
 
