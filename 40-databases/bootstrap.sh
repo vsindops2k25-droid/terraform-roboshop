@@ -26,4 +26,6 @@ else
     cd $ANSIBLE_DIR 
 fi
 
-ansible-playbook -i ${component}, -c local -e component=$component -e env=$env main.yaml
+
+
+ansible-playbook -c local -e component=$component -e env=$env main.yaml
