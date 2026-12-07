@@ -5,7 +5,7 @@ env=${2:-dev}
 
 REPO_URL="https://github.com/vsindops2k25-droid/ansible-roboshop-roles_1.git"
 REPO_DIR="/opt/roboshop/ansible"
-ANSIBLE_DIR="ansible-roboshop-roles-tf"
+ANSIBLE_DIR="ansible-roboshop-roles_1"
 LOG_DIR="/var/log/roboshop"
 
 dnf install -y ansible git python3-pip
@@ -26,4 +26,4 @@ else
     cd $ANSIBLE_DIR 
 fi
 
-ansible-playbook -i localhost, -c local -e component=$component -e env=$env main.yaml
+ansible-playbook -i ${component}, -c local -e component=$component -e env=$env main.yaml
