@@ -40,8 +40,8 @@ resource "aws_route53_record" "frontend_alb" {
     type = "A"
     allow_overwrite = true
     alias {
-        name =  aws.lb.frontend_alb.dns_name
-        zone_id = aws.lb.frontend_alb.zone_id
+        name =  aws_lb.frontend_lb.dns_name
+        zone_id = aws_lb.frontend_lb.zone_id
         evaluate_target_health = true
     }
 }
