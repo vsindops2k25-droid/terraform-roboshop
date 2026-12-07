@@ -3,7 +3,7 @@
 component=$1
 env=${2:-dev}
 
-REPO_URL="https://github.com/daws-86s/ansible-roboshop-roles-tf.git"
+REPO_URL="https://github.com/vsindops2k25-droid/ansible-roboshop-roles_1.git"
 REPO_DIR="/opt/roboshop/ansible"
 ANSIBLE_DIR="ansible-roboshop-roles-tf"
 LOG_DIR="/var/log/roboshop"
