@@ -39,8 +39,8 @@ resource "aws_route53_record" "backend_alb" {
     name =  "*.backend-alb-${var.environment}.${var.domain_name}"
     type = "A"
     alias {
-        name =  aws.lb.backend_lb.dns_name
-        zone_id = aws.lb.backend_lb.zone_id
+       name    = aws_lb.backend_lb.dns_name
+       zone_id = aws_lb.backend_lb.zone_id
         evaluate_target_health = true
     }
 }
